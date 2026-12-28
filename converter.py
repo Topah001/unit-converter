@@ -72,7 +72,7 @@ def main():
         parser.error(str(exc))
     source_name = UNITS[args.category][args.from_unit][0]
     target_name = UNITS[args.category][args.to_unit][0]
-    print(f"{args.value:g} {source_name} = {result:.10g} {target_name}")
+    print(f"{args.value:.10g} {source_name} = {result:.10g} {target_name}")
 
 
 if __name__ == "__main__":

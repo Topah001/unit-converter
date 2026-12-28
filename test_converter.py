@@ -1,6 +1,9 @@
+import contextlib
+import io
 import unittest
+from unittest.mock import patch
 
-from converter import UNITS, convert
+from converter import UNITS, convert, main
 
 
 class ConverterTests(unittest.TestCase):
@@ -29,6 +32,12 @@ class ConverterTests(unittest.TestCase):
 
     def test_all_categories_have_units(self):
         self.assertEqual(set(UNITS), {"distance", "weight", "volume", "speed"})
+
+    def test_printed_input_value_is_not_rounded(self):
+        output = io.StringIO()
+        with patch("sys.argv", ["converter.py", "distance", "1234567", "m", "km"]), contextlib.redirect_stdout(output):
+            main()
+        self.assertEqual(output.getvalue().strip(), "1234567 meter = 1234.567 kilometer")
 
 
 if __name__ == "__main__":
